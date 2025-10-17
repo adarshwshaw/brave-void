@@ -1,0 +1,29 @@
+# Template file for 'brave-browser'
+pkgname=brave-browser
+version=1.82.172
+revision=1
+archs="x86_64"
+hostmakedepends="rpmextract"
+short_desc="brave browser stable"
+maintainer="Adarsh Shaw <adarshwshaw@gmail.com>"
+license="MPL-2.0"
+homepage="https://www.brave.com"
+changelog="https://www.brave.com/latest/"
+distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-${version}-1.x86_64.rpm"
+checksum=6ba93b311e61823de1f289dd0ea70dbe50400e93cc876301e24b919de815cb31
+
+do_install(){
+	rm -f etc/cron.daily/brave-browser
+
+	vcopy "*" /
+
+	for size in 24 32 48 64 128 256; do
+		# Create the brave browser xdg directory
+		mkdir -p ${DESTDIR}/usr/share/icons/hicolor/${size}x${size}/apps
+
+		# Copy the brave browser icon
+		mv ${DESTDIR}/opt/brave.com/brave/product_logo_${size}.png \
+		${DESTDIR}/usr/share/icons/hicolor/${size}x${size}/apps/brave-browser.png
+	done
+	vmkdir usr/share/pixmaps
+}
