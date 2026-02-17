@@ -1,6 +1,6 @@
 # Template file for 'brave-browser'
 pkgname=brave-browser
-version=1.82.172
+version=1.85.120
 revision=1
 archs="x86_64"
 hostmakedepends="rpmextract"
@@ -10,7 +10,7 @@ license="MPL-2.0"
 homepage="https://www.brave.com"
 changelog="https://www.brave.com/latest/"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-${version}-1.x86_64.rpm"
-checksum=6ba93b311e61823de1f289dd0ea70dbe50400e93cc876301e24b919de815cb31
+checksum=512c0fed50675343d012baac44c87441936395ae306b9fa1235558593d95a268
 
 do_install(){
 	rm -f etc/cron.daily/brave-browser
